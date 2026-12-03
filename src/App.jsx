@@ -1,3 +1,5 @@
+import LaboratorioCodigo from './LaboratorioCodigo'
+import Presentacion from './Presentacion'
 
 import { useState } from 'react'
 import {
@@ -8,6 +10,8 @@ import {
 import './App.css'
 
 const modulos = [
+  { id: 'laboratorio', nombre: 'Codigo linea por linea', icono: Terminal },
+  { id: 'presentacion', nombre: 'Modo exposicion', icono: BookOpen },
   { id: 'inicio', nombre: 'Inicio', icono: Home },
   { id: 'procedimientos', nombre: 'Procedimientos', icono: Terminal },
   { id: 'funciones', nombre: 'Funciones', icono: Calculator },
@@ -220,6 +224,8 @@ function App() {
         </header>
 
         <div className="contenido">
+          {pagina === 'laboratorio' && <LaboratorioCodigo />}
+          {pagina === 'presentacion' && <Presentacion />}
 
           {pagina === 'inicio' && (
             <>
